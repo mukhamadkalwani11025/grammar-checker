@@ -1,20 +1,30 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Live Grammar Checker</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-textarea
+      [formControl]="textControl"
+      placeholder="Type your sentence here..."
+      auto-grow="true">
+    </ion-textarea>
+  </ion-item>
+  <ion-spinner *ngIf="loading"></ion-spinner>
+  <ion-card *ngIf="result">
+    <ion-card-content>
+      <p>
+        <strong>Status:</strong>
+        <span [style.color]="result?.status === 'Correct' ? 'green' : 'red'">
+          {{ result?.status }}
+        </span>
+      </p>
+      <p>
+        <strong>Correction:</strong>
+        {{ result?.correction }}
+      </p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
