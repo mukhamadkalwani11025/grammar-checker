@@ -7,7 +7,8 @@ import { map } from 'rxjs/operators';
 })
 export class GeminiService {
 
-  private apiKey = 'AIzaSyAL8Z9kc9DGSRZ2fqnHD9rRw9lNWbkDnDc';
+
+  private apiKey = 'YOUR_API_KEY';
   private apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${this.apiKey}`;
 
   constructor(private http: HttpClient) {}
